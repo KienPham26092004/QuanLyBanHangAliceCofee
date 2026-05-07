@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="700.0" prefWidth="1100.0"
+            style="-fx-background-color: #F0F4F8;"
+            xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.alice.cafe.controller.DiemDanhController">
+    <VBox spacing="0"
+          AnchorPane.topAnchor="0" AnchorPane.bottomAnchor="0"
+          AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0">
+
+        <!-- HEADER -->
+        <HBox alignment="CENTER_LEFT" prefHeight="62"
+              style="-fx-background-color: white;
+                     -fx-border-color: #e2e8f0; -fx-border-width: 0 0 1 0;
+                     -fx-padding: 0 24 0 24;">
+            <Label text="📋  QUẢN LÝ ĐIỂM DANH" textFill="#1a202c">
+                <font><Font name="System Bold" size="23"/></font>
+            </Label>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="lblTongHomNay" text="Hôm nay: 0 lượt"
+                   style="-fx-background-color: #e6fffa; -fx-padding: 5 14;
+                          -fx-background-radius: 20; -fx-font-size: 14px;"
+                   textFill="#1abc9c">
+                <font><Font name="System Bold" size="15"/></font>
+            </Label>
+        </HBox>
+
+        <!-- BỘ LỌC -->
+        <HBox spacing="12" alignment="CENTER_LEFT"
+              style="-fx-background-color: #fafbfc;
+                     -fx-border-color: #e2e8f0; -fx-border-width: 0 0 1 0;
+                     -fx-padding: 10 20 10 20;">
+            <Label text="Từ ngày:" textFill="#4a5568" style="-fx-font-weight: bold; -fx-font-size: 14px;"/>
+            <DatePicker fx:id="dpTuNgay" prefWidth="138" prefHeight="32" promptText="Từ ngày"/>
+
+            <Label text="Đến ngày:" textFill="#4a5568" style="-fx-font-weight: bold; -fx-font-size: 14px;"/>
+            <DatePicker fx:id="dpDenNgay" prefWidth="138" prefHeight="32" promptText="Đến ngày"/>
+
+            <Label text="Nhân viên:" textFill="#4a5568" style="-fx-font-weight: bold; -fx-font-size: 14px;"/>
+            <ComboBox fx:id="cbNhanVien" prefWidth="185" prefHeight="32" promptText="-- Tất cả --"
+                      style="-fx-background-radius: 8; -fx-font-size: 14px;"/>
+
+            <Label text="Trạng thái:" textFill="#4a5568" style="-fx-font-weight: bold; -fx-font-size: 14px;"/>
+            <ComboBox fx:id="cbTrangThai" prefWidth="138" prefHeight="32"
+                      style="-fx-background-radius: 8; -fx-font-size: 14px;"/>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <Button fx:id="btnLoc" text="🔍  Lọc" onAction="#handleLoc"
+                    prefWidth="95" prefHeight="34"
+                    style="-fx-background-color: #1abc9c; -fx-text-fill: white;
+                           -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand;">
+                <font><Font name="System Bold" size="16"/></font>
+            </Button>
+        </HBox>
+
+        <!-- BODY -->
+        <HBox spacing="14" VBox.vgrow="ALWAYS">
+            <padding><Insets top="14" right="16" bottom="14" left="16"/></padding>
+
+            <!-- Bảng điểm danh -->
+            <VBox spacing="10" HBox.hgrow="ALWAYS"
+                  style="-fx-background-color: white; -fx-padding: 14; -fx-background-radius: 12;
+                         -fx-border-color: #e2e8f0; -fx-border-radius: 12;">
+
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <Label text="DANH SÁCH CHẤM CÔNG" textFill="#1a202c">
+                        <font><Font name="System Bold" size="15"/></font>
+                    </Label>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="lblTongKet" text="Tổng: 0 bản ghi"
+                           textFill="#718096" style="-fx-font-size: 14px;"/>
+                    <Button fx:id="btnXoaDong" text="🗑  Xóa dòng"
+                            onAction="#handleXoaDong" prefHeight="28"
+                            style="-fx-background-color: #e74c3c; -fx-text-fill: white;
+                                   -fx-font-weight: bold; -fx-background-radius: 6; -fx-cursor: hand;">
+                        <font><Font size="16"/></font>
+                    </Button>
+                </HBox>
+
+                <TableView fx:id="tblDiemDanh" VBox.vgrow="ALWAYS" style="-fx-font-size: 14px;">
+                    <columns>
+                        <TableColumn fx:id="colSTT"     text="STT"      prefWidth="50"/>
+                        <TableColumn fx:id="colMaNV"    text="Mã NV"    prefWidth="75"/>
+                        <TableColumn fx:id="colHoTen"   text="Họ Tên"   prefWidth="170"/>
+                        <TableColumn fx:id="colNgay"    text="Ngày"     prefWidth="100"/>
+                        <TableColumn fx:id="colVao"     text="Giờ Vào"  prefWidth="85"/>
+                        <TableColumn fx:id="colRa"      text="Giờ Ra"   prefWidth="85"/>
+                        <TableColumn fx:id="colTongGio" text="Tổng Giờ" prefWidth="85"/>
+                        <TableColumn fx:id="colGhiChu"  text="Ghi Chú"  prefWidth="110"/>
+                    </columns>
+                    <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy>
+                    <placeholder>
+                        <Label text="Chọn khoảng ngày và bấm Lọc để xem dữ liệu" textFill="#718096"/>
+                    </placeholder>
+                </TableView>
+
+                <!-- Tổng kết -->
+                <HBox spacing="24" alignment="CENTER_RIGHT"
+                      style="-fx-background-color: #f7fafc; -fx-padding: 8 12; -fx-background-radius: 8;">
+                    <Label fx:id="lblTongGioLam" text="Tổng giờ làm: 0h" textFill="#1a202c">
+                        <font><Font name="System Bold" size="16"/></font>
+                    </Label>
+                    <Label fx:id="lblTbGioLam" text="TB/ngày: 0h" textFill="#718096">
+                        <font><Font size="16"/></font>
+                    </Label>
+                    <Label fx:id="lblSoNgayDiLam" text="Số ngày đi làm: 0" textFill="#1abc9c">
+                        <font><Font name="System Bold" size="16"/></font>
+                    </Label>
+                </HBox>
+            </VBox>
+
+            <!-- Thống kê nhanh -->
+            <VBox spacing="10" minWidth="190" maxWidth="190"
+                  style="-fx-background-color: white; -fx-padding: 16; -fx-background-radius: 12;
+                         -fx-border-color: #e2e8f0; -fx-border-radius: 12;">
+                <Label text="THỐNG KÊ NHANH" textFill="#718096">
+                    <font><Font name="System Bold" size="16"/></font>
+                </Label>
+
+                <VBox spacing="5" VBox.vgrow="ALWAYS"
+                      style="-fx-background-color: #f0fdf4; -fx-padding: 12; -fx-background-radius: 10;">
+                    <Label text="✅  Đúng giờ" textFill="#1abc9c">
+                        <font><Font name="System Bold" size="16"/></font>
+                    </Label>
+                    <Label fx:id="lblDungGio" text="0 lượt" textFill="#1abc9c"
+                           style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+                </VBox>
+
+                <VBox spacing="5" VBox.vgrow="ALWAYS"
+                      style="-fx-background-color: #fffbeb; -fx-padding: 12; -fx-background-radius: 10;">
+                    <Label text="⚠  Đi muộn" textFill="#e67e22">
+                        <font><Font name="System Bold" size="16"/></font>
+                    </Label>
+                    <Label fx:id="lblDiMuon" text="0 lượt" textFill="#e67e22"
+                           style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+                </VBox>
+
+                <VBox spacing="5" VBox.vgrow="ALWAYS"
+                      style="-fx-background-color: #faf5ff; -fx-padding: 12; -fx-background-radius: 10;">
+                    <Label text="🟢  Đang làm việc" textFill="#8e44ad">
+                        <font><Font name="System Bold" size="16"/></font>
+                    </Label>
+                    <Label fx:id="lblDangLam" text="0 người" textFill="#8e44ad"
+                           style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+                </VBox>
+            </VBox>
+        </HBox>
+    </VBox>
+</AnchorPane>

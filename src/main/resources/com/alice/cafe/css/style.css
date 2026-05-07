@@ -1,0 +1,138 @@
+/* Tổng thể */
+.root {
+    -fx-font-family: "Segoe UI", Helvetica, Arial, sans-serif;
+    /* Đây là chỗ chỉnh to nhỏ toàn bộ app. Thích to nữa thì sửa thành 16px */
+    -fx-font-size: 15px;
+}
+
+/* --- SIDEBAR --- */
+.sidebar {
+    -fx-background-color: #2C3E50;
+}
+
+.logo-label {
+    -fx-text-fill: white;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-padding: 20;
+    -fx-border-color: #34495e;
+    -fx-border-width: 0 0 1 0; /* Gạch chân nhẹ dưới logo */
+}
+
+/* Nhãn nhóm (VẬN HÀNH, HỆ THỐNG...) */
+.menu-group-label {
+    -fx-text-fill: #95a5a6;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-padding: 15 0 5 20;
+    -fx-letter-spacing: 1px;
+}
+
+/* Nút điều hướng chính */
+.nav-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: #ecf0f1;
+    -fx-font-size: 14px;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 12 0 12 20;
+    -fx-cursor: hand;
+    -fx-background-radius: 0;
+}
+
+.nav-btn:hover {
+    -fx-background-color: #34495E;
+    -fx-text-fill: #1ABC9C; /* Đổi màu chữ khi hover cho nổi */
+}
+
+.nav-btn:focused {
+    -fx-background-color: #1a252f;
+    -fx-text-fill: #1ABC9C;
+    -fx-border-color: #1ABC9C;
+    -fx-border-width: 0 0 0 4; /* Thanh xanh bên trái khi đang chọn */
+}
+
+/* --- MENU CON (SUBMENU) --- */
+.sub-menu-container {
+    -fx-background-color: #1e2b37; /* Màu tối hơn nền chính */
+}
+
+.sub-nav-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: #bdc3c7;
+    -fx-font-size: 13px;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 10 0 10 45; /* Lùi vào sâu hơn nút chính */
+    -fx-cursor: hand;
+}
+
+.sub-nav-btn:hover {
+    -fx-text-fill: white;
+    -fx-background-color: #2c3e50;
+}
+
+/* Nút Đăng xuất đặc biệt */
+.nav-btn-logout {
+    -fx-background-color: #c0392b;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-alignment: CENTER;
+    -fx-cursor: hand;
+}
+.nav-btn-logout:hover {
+    -fx-background-color: #e74c3c;
+}
+
+/* --- TRANG CHỦ (DASHBOARD CARDS) --- */
+.card {
+    -fx-background-color: white;
+    -fx-background-radius: 8;
+    /* Hiệu ứng đổ bóng mượt hơn */
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 10, 0, 0, 4);
+}
+
+.card-title {
+    -fx-font-size: 13px;
+    -fx-text-fill: #95a5a6;
+    -fx-font-weight: bold;
+    -fx-text-transform: uppercase;
+}
+
+.card-value {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2C3E50;
+}
+
+/* ScrollPane trong suốt để nhìn thấy nền sidebar */
+.scroll-pane {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+}
+.scroll-pane .viewport {
+    -fx-background-color: transparent;
+}
+.table-view {
+    -fx-background-color: transparent;
+    -fx-font-size: 15px; /* Chữ trong bảng */
+    /* Quan trọng: Tăng chiều cao dòng để chữ to không bị cắt */
+    -fx-fixed-cell-size: 40px;
+}
+.table-view .column-header {
+    -fx-size: 45px; /* Chiều cao của tiêu đề cột */
+    -fx-font-weight: bold;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #81d4fa;
+    -fx-text-fill: black;
+    -fx-font-weight: bold;
+}
+.text-field, .combo-box {
+    -fx-pref-height: 35px; /* Ô nhập cao lên tí cho dễ gõ */
+    -fx-font-size: 15px;
+}
+.button {
+    -fx-cursor: hand;
+    -fx-font-weight: bold;
+    -fx-pref-height: 40px; /* Nút bấm cao to, dễ click */
+}

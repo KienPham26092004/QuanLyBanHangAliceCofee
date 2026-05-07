@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Line?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="500.0" prefWidth="800.0" style="-fx-background-color: white;" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.alice.cafe.controller.LoginController">
+    <children>
+        <VBox alignment="CENTER" prefHeight="500.0" prefWidth="350.0" style="-fx-background-color: #4E342E;" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.topAnchor="0.0">
+            <children>
+                <Label text="ALICE" textFill="WHITE">
+                    <font>
+                        <Font name="Segoe UI Bold" size="48.0" />
+                    </font>
+                </Label>
+                <Label text="COFEE &amp; TEA" textFill="#d7ccc8">
+                    <font>
+                        <Font name="Segoe UI Light" size="24.0" />
+                    </font>
+                    <VBox.margin>
+                        <Insets bottom="20.0" />
+                    </VBox.margin>
+                </Label>
+                <Line endX="100.0" startX="-100.0" stroke="#d7ccc8" strokeWidth="2.0" />
+                <Label text="Phần mềm Quản lý chuyên nghiệp" textFill="#a1887f">
+                    <font>
+                        <Font name="Segoe UI Italic" size="14.0" />
+                    </font>
+                    <VBox.margin>
+                        <Insets top="20.0" />
+                    </VBox.margin>
+                </Label>
+            </children>
+        </VBox>
+
+        <VBox alignment="CENTER_LEFT" layoutX="350.0" prefHeight="500.0" prefWidth="450.0" style="-fx-background-color: #FFFFFF;" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="350.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+            <padding>
+                <Insets left="50.0" right="50.0" />
+            </padding>
+            <children>
+                <Label text="Xin chào," textFill="#757575">
+                    <font>
+                        <Font size="18.0" />
+                    </font>
+                </Label>
+                <Label text="Đăng Nhập" textFill="#4e342e">
+                    <font>
+                        <Font name="Segoe UI Bold" size="32.0" />
+                    </font>
+                    <VBox.margin>
+                        <Insets bottom="30.0" />
+                    </VBox.margin>
+                </Label>
+
+                <Label text="Tài khoản" textFill="#4e342e">
+                    <font>
+                        <Font name="System Bold" size="14.0" />
+                    </font>
+                </Label>
+                <TextField fx:id="txtUsername" prefHeight="40.0" promptText="Nhập tên đăng nhập..." style="-fx-background-color: transparent; -fx-border-color: #4E342E; -fx-border-width: 0px 0px 2px 0px;">
+                    <font>
+                        <Font size="14.0" />
+                    </font>
+                    <VBox.margin>
+                        <Insets bottom="20.0" />
+                    </VBox.margin>
+                </TextField>
+
+                <Label text="Mật khẩu" textFill="#4e342e">
+                    <font>
+                        <Font name="System Bold" size="14.0" />
+                    </font>
+                </Label>
+                <StackPane alignment="CENTER_LEFT">
+                    <children>
+                        <TextField fx:id="txtShowPassword" prefHeight="40.0" promptText="Nhập mật khẩu..." style="-fx-background-color: transparent; -fx-border-color: #4E342E; -fx-border-width: 0px 0px 2px 0px;" visible="false">
+                            <font>
+                                <Font size="14.0" />
+                            </font>
+                        </TextField>
+
+                        <PasswordField fx:id="txtPassword" prefHeight="40.0" promptText="Nhập mật khẩu..." style="-fx-background-color: transparent; -fx-border-color: #4E342E; -fx-border-width: 0px 0px 2px 0px;">
+                            <font>
+                                <Font size="14.0" />
+                            </font>
+                        </PasswordField>
+                    </children>
+                    <VBox.margin>
+                        <Insets bottom="10.0" />
+                    </VBox.margin>
+                </StackPane>
+
+                <HBox alignment="CENTER_RIGHT">
+                    <children>
+                        <CheckBox fx:id="cbHienMatKhau" mnemonicParsing="false" onAction="#toggleMatKhau" text="Hiện mật khẩu" textFill="#616161">
+                            <font>
+                                <Font size="13.0" />
+                            </font>
+                        </CheckBox>
+                    </children>
+                    <VBox.margin>
+                        <Insets bottom="30.0" />
+                    </VBox.margin>
+                </HBox>
+
+                <Button mnemonicParsing="false" onAction="#handleLogin" prefHeight="45.0" prefWidth="350.0" style="-fx-background-color: #4E342E; -fx-background-radius: 50; -fx-cursor: hand;" text="ĐĂNG NHẬP HỆ THỐNG" textFill="WHITE">
+                    <font>
+                        <Font name="System Bold" size="16.0" />
+                    </font>
+                </Button>
+
+                <Label alignment="CENTER" prefWidth="350.0" text="Alice Cofee of tea Software © 2026" textFill="#bdbdbd">
+                    <VBox.margin>
+                        <Insets top="30.0" />
+                    </VBox.margin>
+                    <font>
+                        <Font size="12.0" />
+                    </font>
+                </Label>
+            </children>
+        </VBox>
+    </children>
+</AnchorPane>

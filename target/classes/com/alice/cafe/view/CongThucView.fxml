@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="700.0" prefWidth="1000.0"
+            style="-fx-background-color: #F0F4F8;"
+            stylesheets="@../css/style.css"
+            xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.alice.cafe.controller.CongThucController">
+    <VBox spacing="0"
+          AnchorPane.topAnchor="0" AnchorPane.bottomAnchor="0"
+          AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0">
+
+        <!-- HEADER -->
+        <HBox alignment="CENTER_LEFT" prefHeight="62"
+              style="-fx-background-color: white;
+                     -fx-border-color: #e2e8f0; -fx-border-width: 0 0 1 0;
+                     -fx-padding: 0 24 0 24;">
+            <Label text="⚗  CÔNG THỨC &amp; ĐỊNH LƯỢNG" textFill="#1a202c">
+                <font><Font name="System Bold" size="23"/></font>
+            </Label>
+        </HBox>
+
+        <!-- BODY -->
+        <SplitPane dividerPositions="0.33" VBox.vgrow="ALWAYS"
+                   style="-fx-background-color: transparent; -fx-padding: 16;">
+
+            <!-- Panel trái: Chọn đối tượng -->
+            <VBox spacing="12"
+                  style="-fx-background-color: white; -fx-background-radius: 12;
+                         -fx-border-color: #e2e8f0; -fx-border-radius: 12; -fx-padding: 16;">
+                <Label text="1.  Chọn đối tượng" textFill="#e74c3c">
+                    <font><Font name="System Bold" size="16"/></font>
+                </Label>
+
+                <HBox spacing="20" alignment="CENTER_LEFT"
+                      style="-fx-background-color: #fef9e7; -fx-padding: 10;
+                             -fx-background-radius: 8;">
+                    <RadioButton fx:id="rbCheDoMon" selected="true" text="Sản phẩm (Món)"
+                                 style="-fx-font-size: 14px;">
+                        <toggleGroup><ToggleGroup fx:id="groupCheDo"/></toggleGroup>
+                    </RadioButton>
+                    <RadioButton fx:id="rbCheDoTopping" text="Topping"
+                                 style="-fx-font-size: 14px;" toggleGroup="$groupCheDo"/>
+                </HBox>
+
+                <StackPane VBox.vgrow="ALWAYS">
+                    <TableView fx:id="tblSanPham" style="-fx-font-size: 14px;">
+                        <columns>
+                            <TableColumn fx:id="colTenSP" text="Tên Sản Phẩm" prefWidth="200"/>
+                        </columns>
+                        <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy>
+                    </TableView>
+                    <TableView fx:id="tblTopping" visible="false" style="-fx-font-size: 14px;">
+                        <columns>
+                            <TableColumn fx:id="colTenTopping" text="Tên Topping" prefWidth="200"/>
+                        </columns>
+                        <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy>
+                    </TableView>
+                </StackPane>
+            </VBox>
+
+            <!-- Panel phải: Công thức -->
+            <VBox spacing="14"
+                  style="-fx-background-color: white; -fx-background-radius: 12;
+                         -fx-border-color: #e2e8f0; -fx-border-radius: 12; -fx-padding: 16;">
+                <Label text="2.  Thành phần nguyên liệu" textFill="#2980b9">
+                    <font><Font name="System Bold" size="16"/></font>
+                </Label>
+
+                <!-- Thanh nhập -->
+                <HBox spacing="8" alignment="CENTER_LEFT"
+                      style="-fx-background-color: #ebf5fb; -fx-padding: 12;
+                             -fx-background-radius: 8;">
+                    <ComboBox fx:id="cbNguyenLieu" prefWidth="185" prefHeight="34"
+                              promptText="Chọn nguyên liệu..."
+                              style="-fx-background-radius: 8; -fx-font-size: 14px;"/>
+                    <TextField fx:id="txtDinhLuong" prefWidth="90" prefHeight="34"
+                               promptText="Số lượng"
+                               style="-fx-background-radius: 8; -fx-border-color: #cbd5e0;
+                                      -fx-border-radius: 8; -fx-padding: 0 8; -fx-font-size: 14px;"/>
+                    <Label fx:id="lblDVTPreview" minWidth="40" text="(...)" textFill="#718096"
+                           style="-fx-font-size: 14px;"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button fx:id="btnThem" onAction="#handleThem" prefHeight="34" prefWidth="36"
+                            text="➕"
+                            style="-fx-background-color: #1abc9c; -fx-text-fill: white;
+                                   -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand;"/>
+                    <Button fx:id="btnSua" onAction="#handleSua" prefHeight="34" prefWidth="36"
+                            text="✏"
+                            style="-fx-background-color: #f39c12; -fx-text-fill: white;
+                                   -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand;"/>
+                    <Button fx:id="btnXoa" onAction="#handleXoa" prefHeight="34" prefWidth="36"
+                            text="🗑"
+                            style="-fx-background-color: #e74c3c; -fx-text-fill: white;
+                                   -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand;"/>
+                    <Button onAction="#lamMoiForm" prefHeight="34" prefWidth="36"
+                            text="⟳"
+                            style="-fx-background-color: #95a5a6; -fx-text-fill: white;
+                                   -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand;"/>
+                </HBox>
+
+                <TableView fx:id="tblCongThuc" VBox.vgrow="ALWAYS" style="-fx-font-size: 14px;">
+                    <columns>
+                        <TableColumn fx:id="colTenNL"   text="Tên Nguyên Liệu" prefWidth="250"/>
+                        <TableColumn fx:id="colSoLuong" text="Định Lượng"       prefWidth="120"/>
+                        <TableColumn fx:id="colDVT"     text="ĐVT"              prefWidth="100"/>
+                    </columns>
+                    <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy>
+                </TableView>
+            </VBox>
+        </SplitPane>
+    </VBox>
+</AnchorPane>

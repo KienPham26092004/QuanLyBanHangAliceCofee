@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="750.0" prefWidth="1000.0"
+            style="-fx-background-color: #F0F4F8;"
+            stylesheets="@../css/style.css"
+            xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.alice.cafe.controller.SanPhamController">
+    <children>
+        <VBox spacing="0"
+              AnchorPane.topAnchor="0" AnchorPane.bottomAnchor="0"
+              AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0">
+
+            <!-- HEADER -->
+            <HBox alignment="CENTER_LEFT" prefHeight="62"
+                  style="-fx-background-color: white;
+                         -fx-border-color: #e2e8f0; -fx-border-width: 0 0 1 0;
+                         -fx-padding: 0 24 0 24;">
+                <Label text="🍽  QUẢN LÝ MÓN &amp; THỰC ĐƠN" textFill="#1a202c">
+                    <font><Font name="System Bold" size="25"/></font>
+                </Label>
+            </HBox>
+
+            <!-- BODY -->
+            <HBox spacing="16" VBox.vgrow="ALWAYS">
+                <padding><Insets top="18" right="18" bottom="18" left="18"/></padding>
+
+                <!-- Form nhập liệu -->
+                <VBox fx:id="formInputContainer" prefWidth="320.0" spacing="14"
+                      style="-fx-background-color: white; -fx-background-radius: 12;
+                             -fx-border-color: #e2e8f0; -fx-border-radius: 12;
+                             -fx-padding: 20;">
+
+                    <Label text="THÔNG TIN MÓN" textFill="#1abc9c">
+                        <font><Font name="System Bold" size="17.0"/></font>
+                    </Label>
+                    <Separator/>
+
+                    <!-- Khu vực chọn ảnh -->
+                    <VBox alignment="CENTER" spacing="8"
+                          style="-fx-border-color: #e2e8f0; -fx-border-radius: 8;
+                                 -fx-border-style: dashed; -fx-background-color: #F0F4F8;
+                                 -fx-background-radius: 8; -fx-padding: 12;">
+                        <ImageView fx:id="ivAnhPreview" fitHeight="150.0" fitWidth="200.0"
+                                   pickOnBounds="true" preserveRatio="true"/>
+                        <Button onAction="#handleChonAnh" text="📷  Chọn ảnh món" prefHeight="34"
+                                style="-fx-background-color: #1abc9c; -fx-text-fill: white;
+                                       -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand;"/>
+                        <Label fx:id="lblDuongDanAnh" managed="false" visible="false"
+                               style="-fx-font-size: 11px;" textFill="#7f8c8d"/>
+                    </VBox>
+
+                    <VBox spacing="5">
+                        <Label text="Tên món (*)" textFill="#4a5568"
+                               style="-fx-font-weight: bold; -fx-font-size: 16px;"/>
+                        <TextField fx:id="txtTen" prefHeight="36"
+                                   style="-fx-background-radius: 8; -fx-border-color: #cbd5e0;
+                                          -fx-border-radius: 8; -fx-padding: 0 12; -fx-font-size: 16px;"/>
+                    </VBox>
+
+                    <VBox spacing="5">
+                        <Label text="Giá gốc (*)" textFill="#4a5568"
+                               style="-fx-font-weight: bold; -fx-font-size: 16px;"/>
+                        <TextField fx:id="txtGia" prefHeight="36"
+                                   style="-fx-background-radius: 8; -fx-border-color: #cbd5e0;
+                                          -fx-border-radius: 8; -fx-padding: 0 12; -fx-font-size: 16px;"/>
+                    </VBox>
+
+                    <VBox spacing="5">
+                        <Label text="Danh mục (*)" textFill="#4a5568"
+                               style="-fx-font-weight: bold; -fx-font-size: 16px;"/>
+                        <ComboBox fx:id="cbDanhMuc" prefHeight="36" maxWidth="Infinity"
+                                  style="-fx-background-radius: 8; -fx-font-size: 16px;"/>
+                    </VBox>
+
+                    <Separator/>
+
+                    <HBox spacing="8">
+                        <Button fx:id="btnThem" onAction="#handleThem" prefHeight="38"
+                                HBox.hgrow="ALWAYS" maxWidth="Infinity"
+                                style="-fx-background-color: #1abc9c; -fx-text-fill: white;
+                                       -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand;"
+                                text="➕ Thêm"/>
+                        <Button fx:id="btnSua" onAction="#handleSua" prefHeight="38"
+                                HBox.hgrow="ALWAYS" maxWidth="Infinity"
+                                style="-fx-background-color: #f39c12; -fx-text-fill: white;
+                                       -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand;"
+                                text="✏ Sửa"/>
+                    </HBox>
+                    <HBox spacing="8">
+                        <Button fx:id="btnXoa" onAction="#handleXoa" prefHeight="38"
+                                HBox.hgrow="ALWAYS" maxWidth="Infinity"
+                                style="-fx-background-color: #e74c3c; -fx-text-fill: white;
+                                       -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand;"
+                                text="🗑 Xóa"/>
+                        <Button fx:id="btnLamMoi" onAction="#handleLamMoi" prefHeight="38"
+                                HBox.hgrow="ALWAYS" maxWidth="Infinity"
+                                style="-fx-background-color: #95a5a6; -fx-text-fill: white;
+                                       -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand;"
+                                text="🔄 Làm mới"/>
+                    </HBox>
+                </VBox>
+
+                <!-- Bảng dữ liệu -->
+                <VBox spacing="12" HBox.hgrow="ALWAYS"
+                      style="-fx-background-color: white; -fx-background-radius: 12;
+                             -fx-border-color: #e2e8f0; -fx-border-radius: 12;
+                             -fx-padding: 16;">
+                    <HBox alignment="CENTER_LEFT" spacing="10">
+                        <TextField fx:id="txtTimKiem" promptText="🔍  Nhập tên món cần tìm..."
+                                   HBox.hgrow="ALWAYS" prefHeight="36"
+                                   style="-fx-background-radius: 8; -fx-border-color: #cbd5e0;
+                                          -fx-border-radius: 8; -fx-padding: 0 12; -fx-font-size: 16px;"/>
+                        <Button onAction="#handleTimKiem" text="Tìm kiếm" prefHeight="36" prefWidth="100"
+                                style="-fx-background-color: #1abc9c; -fx-text-fill: white;
+                                       -fx-font-weight: bold; -fx-background-radius: 8;
+                                       -fx-cursor: hand; -fx-font-size: 16px;"/>
+                    </HBox>
+
+                    <TableView fx:id="tblSanPham" VBox.vgrow="ALWAYS" style="-fx-font-size: 16px;">
+                        <columns>
+                            <TableColumn fx:id="colMa"       prefWidth="70.0"  text="Mã"/>
+                            <TableColumn fx:id="colHinhAnh"  prefWidth="80.0"  text="Ảnh"/>
+                            <TableColumn fx:id="colTen"      prefWidth="200.0" text="Tên Món"/>
+                            <TableColumn fx:id="colDanhMuc"  prefWidth="150.0" text="Danh Mục"/>
+                            <TableColumn fx:id="colGia"      prefWidth="100.0" text="Giá Gốc"/>
+                        </columns>
+                        <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy>
+                    </TableView>
+                </VBox>
+
+            </HBox>
+        </VBox>
+    </children>
+</AnchorPane>
+

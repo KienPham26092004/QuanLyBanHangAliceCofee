@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane prefHeight="640.0" prefWidth="980.0"
+            style="-fx-background-color: #F0F4F8;"
+            xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.alice.cafe.controller.NhapDonHangController">
+
+    <!-- ===== HEADER ===== -->
+    <top>
+        <VBox spacing="0">
+            <HBox alignment="CENTER_LEFT" prefHeight="62"
+                  style="-fx-background-color: white;
+                         -fx-border-color: #e2e8f0; -fx-border-width: 0 0 1 0;
+                         -fx-padding: 0 24 0 24;">
+                <Label text="🧾  THÔNG TIN ĐƠN HÀNG" textFill="#1a202c">
+                    <font><Font name="System Bold" size="25"/></font>
+                </Label>
+            </HBox>
+
+            <!-- Thông tin đơn -->
+            <VBox spacing="10"
+                  style="-fx-background-color: white; -fx-border-color: #e2e8f0;
+                         -fx-border-width: 0 0 1 0; -fx-padding: 14 18 14 18;">
+
+                <!-- Hàng 1: Khách hàng + Bàn -->
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <TextField fx:id="txtSdt" promptText="SĐT Khách (Để trống nếu vãng lai)" prefWidth="220" prefHeight="36"
+                               style="-fx-background-radius: 8; -fx-border-color: #cbd5e0;
+                                      -fx-border-radius: 8; -fx-padding: 0 12; -fx-font-size: 16px;"/>
+                    <TextField fx:id="txtTenKhach" promptText="Tên Khách hàng" prefWidth="180" prefHeight="36"
+                               style="-fx-background-radius: 8; -fx-border-color: #cbd5e0;
+                                      -fx-border-radius: 8; -fx-padding: 0 12; -fx-font-size: 16px;"/>
+                    <Separator orientation="VERTICAL"/>
+                    <CheckBox fx:id="chkMangVe" text="Mang về" onAction="#handleCheckMangVe"
+                              style="-fx-font-size: 16px;"/>
+                    <ComboBox fx:id="cbBan" promptText="Chọn Bàn" prefWidth="130" prefHeight="36"
+                              style="-fx-background-radius: 8; -fx-font-size: 16px;"/>
+                    <Label text="Trạng thái:" textFill="#4a5568"
+                           style="-fx-font-weight: bold; -fx-font-size: 16px;"/>
+                    <ComboBox fx:id="cbTrangThai" prefWidth="150" prefHeight="36"
+                              style="-fx-background-radius: 8; -fx-font-size: 16px;"/>
+                </HBox>
+
+                <!-- Thông tin khách quen -->
+                <Label fx:id="lblGiamGiaInfo" text=""
+                       style="-fx-font-size: 16px;" textFill="#7f8c8d"/>
+
+                <!-- Voucher -->
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="Mã giảm giá:" textFill="#4a5568"
+                           style="-fx-font-weight: bold; -fx-font-size: 16px;"/>
+                    <TextField fx:id="txtMaVoucher" promptText="Nhập mã voucher" prefWidth="160" prefHeight="36"
+                               style="-fx-background-radius: 8; -fx-border-color: #cbd5e0;
+                                      -fx-border-radius: 8; -fx-padding: 0 12; -fx-font-size: 16px;"/>
+                    <Button text="Áp dụng" onAction="#handleApDungVoucher" prefHeight="36"
+                            style="-fx-background-color: #f39c12; -fx-text-fill: white;
+                                   -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand;"/>
+                    <Button text="🗑 Xóa" onAction="#handleXoaVoucher" prefHeight="36"
+                            style="-fx-background-color: #e74c3c; -fx-text-fill: white;
+                                   -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand;"/>
+                    <Label fx:id="lblVoucherInfo" text="" textFill="#1abc9c"
+                           style="-fx-font-style: italic; -fx-font-size: 16px;"/>
+                </HBox>
+            </VBox>
+        </VBox>
+    </top>
+
+    <!-- ===== PHẦN GIỮA: DANH SÁCH MÓN + GIỎ HÀNG ===== -->
+    <center>
+        <HBox spacing="16">
+            <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+
+            <!-- Danh sách sản phẩm -->
+            <VBox spacing="12" HBox.hgrow="ALWAYS"
+                  style="-fx-background-color: white; -fx-background-radius: 12;
+                         -fx-border-color: #e2e8f0; -fx-border-radius: 12;
+                         -fx-padding: 16;">
+                <Label text="📋  THỰC ĐƠN" textFill="#1abc9c">
+                    <font><Font name="System Bold" size="17"/></font>
+                </Label>
+                <Separator/>
+                <TextField fx:id="txtTimKiem" promptText="🔍  Tìm món ăn..." prefHeight="36"
+                           onKeyReleased="#handleTimKiem"
+                           style="-fx-background-radius: 8; -fx-border-color: #cbd5e0;
+                                  -fx-border-radius: 8; -fx-padding: 0 12; -fx-font-size: 16px;"/>
+                <TableView fx:id="tblSanPham" VBox.vgrow="ALWAYS" style="-fx-font-size: 16px;">
+                    <columns>
+                        <TableColumn fx:id="colTenSP"  text="Tên Món"  prefWidth="150"/>
+                        <TableColumn fx:id="colDonGia" text="Đơn giá"  prefWidth="100"/>
+                        <TableColumn fx:id="colAction" text="Chọn"     prefWidth="60"/>
+                    </columns>
+                    <columnResizePolicy>
+                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                    </columnResizePolicy>
+                </TableView>
+            </VBox>
+
+            <!-- Giỏ hàng + Tổng tiền -->
+            <VBox spacing="12" HBox.hgrow="ALWAYS"
+                  style="-fx-background-color: white; -fx-background-radius: 12;
+                         -fx-border-color: #e2e8f0; -fx-border-radius: 12;
+                         -fx-padding: 16;">
+                <Label text="🛒  CHI TIẾT HÓA ĐƠN" textFill="#1abc9c">
+                    <font><Font name="System Bold" size="17"/></font>
+                </Label>
+                <Separator/>
+                <TableView fx:id="tblGioHang" VBox.vgrow="ALWAYS" editable="true" style="-fx-font-size: 16px;">
+                    <columns>
+                        <TableColumn fx:id="colGioTen"       text="Tên Món"    prefWidth="150"/>
+                        <TableColumn fx:id="colGioSL"        text="SL"         prefWidth="50"/>
+                        <TableColumn fx:id="colGioThanhTien" text="Thành tiền" prefWidth="100"/>
+                        <TableColumn fx:id="colGioXoa"       text="Xóa"        prefWidth="50"/>
+                    </columns>
+                    <columnResizePolicy>
+                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                    </columnResizePolicy>
+                </TableView>
+
+                <!-- Bảng tổng tiền -->
+                <VBox spacing="6"
+                      style="-fx-background-color: #F0F4F8; -fx-border-color: #e2e8f0;
+                             -fx-border-radius: 10; -fx-background-radius: 10; -fx-padding: 12;">
+
+                    <HBox alignment="CENTER_LEFT" spacing="5">
+                        <Label text="Tổng tiền hàng:" prefWidth="160"
+                               style="-fx-font-size: 16px;" textFill="#4a5568"/>
+                        <Pane HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="lblTongHang" text="0 đ"
+                               style="-fx-font-size: 16px;" textFill="#1a202c"/>
+                    </HBox>
+
+                    <HBox fx:id="hboxGiamKhach" alignment="CENTER_LEFT" spacing="5" visible="false" managed="false">
+                        <Label fx:id="lblTenGiamKhach" text="Giảm khách quen (10%):" prefWidth="160"
+                               style="-fx-font-size: 16px;" textFill="#1abc9c"/>
+                        <Pane HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="lblSoTienGiamKhach" text="- 0 đ"
+                               style="-fx-font-size: 16px; -fx-font-weight: bold;" textFill="#1abc9c"/>
+                    </HBox>
+
+                    <HBox fx:id="hboxGiamVoucher" alignment="CENTER_LEFT" spacing="5" visible="false" managed="false">
+                        <Label fx:id="lblTenGiamVoucher" text="Voucher:" prefWidth="160"
+                               style="-fx-font-size: 16px;" textFill="#3498db"/>
+                        <Pane HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="lblSoTienGiamVoucher" text="- 0 đ"
+                               style="-fx-font-size: 16px; -fx-font-weight: bold;" textFill="#3498db"/>
+                    </HBox>
+
+                    <Separator/>
+
+                    <HBox alignment="CENTER_LEFT" spacing="5">
+                        <Label text="THỰC THU:" prefWidth="160"
+                               style="-fx-font-size: 17px; -fx-font-weight: bold;" textFill="#e74c3c"/>
+                        <Pane HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="lblTongTien" text="0 VNĐ"
+                               style="-fx-font-size: 17px; -fx-font-weight: bold;" textFill="#e74c3c"/>
+                    </HBox>
+                </VBox>
+            </VBox>
+        </HBox>
+    </center>
+
+    <!-- ===== PHẦN DƯỚI: NÚT LƯU / HỦY ===== -->
+    <bottom>
+        <HBox alignment="CENTER_RIGHT" spacing="10"
+              style="-fx-padding: 12 18; -fx-background-color: white;
+                     -fx-border-color: #e2e8f0; -fx-border-width: 1 0 0 0;">
+            <Button fx:id="btnHuy" text="Hủy bỏ" onAction="#handleHuy" prefHeight="38"
+                    style="-fx-background-color: #95a5a6; -fx-text-fill: white;
+                           -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand;"/>
+            <Button fx:id="btnLuu" text="💾  LƯU HÓA ĐƠN" onAction="#handleLuu" prefHeight="38"
+                    style="-fx-background-color: #1abc9c; -fx-text-fill: white;
+                           -fx-font-weight: bold; -fx-font-size: 16px;
+                           -fx-background-radius: 8; -fx-cursor: hand;"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>

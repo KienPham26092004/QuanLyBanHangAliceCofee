@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane prefHeight="800.0" prefWidth="1300.0" stylesheets="@../css/style.css"
+            xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.alice.cafe.controller.MainController">
+
+    <left>
+        <VBox prefHeight="800.0" prefWidth="260.0" spacing="0" styleClass="sidebar" BorderPane.alignment="CENTER">
+            <children>
+                <Pane prefHeight="100.0" prefWidth="260.0">
+                    <children>
+                        <Label layoutX="45.0" layoutY="35.0" styleClass="logo-label" text="ALICE CAFE" />
+                    </children>
+                </Pane>
+
+                <Label styleClass="menu-group-label" text="VẬN HÀNH" />
+                <Button fx:id="btnTrangChu" onAction="#switchForm" prefHeight="45.0" prefWidth="260.0" styleClass="nav-btn" text="🏠  Tổng quan" />
+                <Button fx:id="btnHoaDon" onAction="#switchForm" prefHeight="45.0" prefWidth="260.0" styleClass="nav-btn" text="☕  Hóa đơn" />
+
+                <Label styleClass="menu-group-label" text="QUẢN LÝ CỬA HÀNG" />
+
+                <Button fx:id="btnParentThucDon" onAction="#toggleSubMenu" prefHeight="45.0" prefWidth="260.0" styleClass="nav-btn" text="🍹  Thực đơn &amp; Món ▼" />
+                <VBox fx:id="vboxSubThucDon" managed="false" styleClass="sub-menu-container" visible="false">
+                    <Button onAction="#switchForm" prefHeight="35.0" prefWidth="260.0" styleClass="sub-nav-btn" text="  •  Danh mục" />
+                    <Button onAction="#switchForm" prefHeight="35.0" prefWidth="260.0" styleClass="sub-nav-btn" text="  •  Sản phẩm" />
+                    <Button onAction="#switchForm" prefHeight="35.0" prefWidth="260.0" styleClass="sub-nav-btn" text="  •  Topping đi kèm" />
+                </VBox>
+
+                <Button fx:id="btnParentKho" onAction="#toggleSubMenu" prefHeight="45.0" prefWidth="260.0" styleClass="nav-btn" text="📦  Kho &amp; Định lượng ▼" />
+                <VBox fx:id="vboxSubKho" managed="false" styleClass="sub-menu-container" visible="false">
+                    <Button onAction="#switchForm" prefHeight="35.0" prefWidth="260.0" styleClass="sub-nav-btn" text="  •  Nguyên liệu thô" />
+                    <Button onAction="#switchForm" prefHeight="35.0" prefWidth="260.0" styleClass="sub-nav-btn" text="  •  Lịch sử nhập kho" />
+                    <Button fx:id="btnMenuCongThuc" onAction="#switchForm" prefHeight="35.0" prefWidth="260.0" styleClass="sub-nav-btn" text="  •  Công thức chế biến" />
+                </VBox>
+
+                <Button fx:id="btnParentCSVC" onAction="#toggleSubMenu" prefHeight="45.0" prefWidth="260.0" styleClass="nav-btn" text="🪑  Cơ sở vật chất ▼" />
+                <VBox fx:id="vboxSubCSVC" managed="false" styleClass="sub-menu-container" visible="false">
+                    <Button onAction="#switchForm" prefHeight="35.0" prefWidth="260.0" styleClass="sub-nav-btn" text="  •  Quản lý Bàn" />
+                </VBox>
+                <Button fx:id="btnVoucher" onAction="#switchForm" prefHeight="45.0" prefWidth="260.0" styleClass="nav-btn" text="🎟 Quản lý Voucher" />
+
+                <Label styleClass="menu-group-label" text="HỆ THỐNG &amp; ĐỐI TÁC" />
+                <Button fx:id="btnKhachHang" onAction="#switchForm" prefHeight="45.0" prefWidth="260.0" styleClass="nav-btn" text="💎  Khách hàng thân thiết" />
+
+                <Button fx:id="btnNhanVien" onAction="#switchForm" prefHeight="45.0" prefWidth="260.0" styleClass="nav-btn" text="👥  Quản lý nhân sự" />
+                <Button fx:id="btnDiemDanh" onAction="#switchForm" prefHeight="45.0" prefWidth="260.0" styleClass="nav-btn" text="📋  Quản lý chấm công" />
+
+                <Button fx:id="btnThongKe" onAction="#switchForm" prefHeight="45.0" prefWidth="260.0" styleClass="nav-btn" text="📊  Báo cáo doanh thu" />
+
+                <Pane VBox.vgrow="ALWAYS" />
+                <Button fx:id="btnDangXuat" onAction="#logout" prefHeight="50.0" prefWidth="260.0" styleClass="nav-btn-logout" text="🚪  Đăng xuất" />
+            </children>
+        </VBox>
+    </left>
+
+    <center>
+        <AnchorPane style="-fx-background-color: #F4F6F7;" BorderPane.alignment="CENTER">
+            <children>
+                <VBox spacing="20.0"
+                      AnchorPane.bottomAnchor="20.0" AnchorPane.leftAnchor="30.0"
+                      AnchorPane.rightAnchor="30.0" AnchorPane.topAnchor="30.0">
+                    <children>
+
+                        <!-- HEADER: Xin chào + ngày -->
+                        <HBox alignment="CENTER_LEFT" prefHeight="60.0" spacing="20.0">
+                            <children>
+                                <VBox>
+                                    <children>
+                                        <Label fx:id="lblXinChao" text="Xin chào, Admin!" textFill="#2c3e50">
+                                            <font><Font name="System Bold" size="24.0" /></font>
+                                        </Label>
+                                        <Label text="Chúc một ngày làm việc hiệu quả" textFill="#7f8c8d">
+                                            <font><Font size="14.0" /></font>
+                                        </Label>
+                                    </children>
+                                </VBox>
+                                <Pane HBox.hgrow="ALWAYS" />
+                                <Label fx:id="lblNgayHienTai"
+                                       style="-fx-background-color: white; -fx-padding: 8 15;
+              -fx-background-radius: 20;
+              -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 5, 0, 0, 0);"
+                                       text="📅  Đang tải..." textFill="#555555">
+                                    <font><Font name="System Bold" size="14.0" /></font>
+                                </Label>
+                            </children>
+                        </HBox>
+
+                        <!-- CONTENT -->
+                        <AnchorPane fx:id="homeForm" VBox.vgrow="ALWAYS">
+                            <children>
+                                <VBox fx:id="dashboardView" spacing="25.0"
+                                      AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0"
+                                      AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                                    <children>
+
+                                        <!-- ===== 3 CARD THỐNG KÊ — giãn đều theo chiều ngang ===== -->
+                                        <HBox spacing="24.0" prefHeight="150.0">
+
+                                            <!-- Card 1: Doanh thu -->
+                                            <VBox alignment="CENTER_LEFT" spacing="8"
+                                                  prefHeight="150.0" HBox.hgrow="ALWAYS"
+                                                  styleClass="dashboard-card"
+                                                  style="-fx-background-color: linear-gradient(to right, #11998e, #38ef7d);
+                                                         -fx-padding: 22 24 22 24; -fx-background-radius: 14;">
+                                                <children>
+                                                    <HBox alignment="CENTER_LEFT">
+                                                        <Label text="DOANH THU HÔM NAY" textFill="WHITE"
+                                                               HBox.hgrow="ALWAYS">
+                                                            <font><Font name="System Bold" size="13.0" /></font>
+                                                        </Label>
+                                                        <Label text="💰" textFill="WHITE"
+                                                               style="-fx-font-size: 28px; -fx-opacity: 0.45;"/>
+                                                    </HBox>
+                                                    <Label fx:id="lblDoanhThu" text="0 đ" textFill="WHITE">
+                                                        <font><Font name="System Bold" size="28.0" /></font>
+                                                    </Label>
+                                                    <Label fx:id="lblDoanhThuPhu" text="Đang tải..." textFill="#e8f5e9">
+                                                        <font><Font size="12.0" /></font>
+                                                    </Label>
+                                                </children>
+                                            </VBox>
+
+                                            <!-- Card 2: Tổng đơn -->
+                                            <VBox alignment="CENTER_LEFT" spacing="8"
+                                                  prefHeight="150.0" HBox.hgrow="ALWAYS"
+                                                  styleClass="dashboard-card"
+                                                  style="-fx-background-color: linear-gradient(to right, #ff9966, #ff5e62);
+                                                         -fx-padding: 22 24 22 24; -fx-background-radius: 14;">
+                                                <children>
+                                                    <HBox alignment="CENTER_LEFT">
+                                                        <Label text="TỔNG ĐƠN HÀNG" textFill="WHITE"
+                                                               HBox.hgrow="ALWAYS">
+                                                            <font><Font name="System Bold" size="13.0" /></font>
+                                                        </Label>
+                                                        <Label text="🧾" textFill="WHITE"
+                                                               style="-fx-font-size: 28px; -fx-opacity: 0.45;"/>
+                                                    </HBox>
+                                                    <Label fx:id="lblSoDon" text="0 Đơn" textFill="WHITE">
+                                                        <font><Font name="System Bold" size="32.0" /></font>
+                                                    </Label>
+                                                    <Label fx:id="lblSoDonPhu" text="Đang tải..." textFill="#ffe0b2">
+                                                        <font><Font size="12.0" /></font>
+                                                    </Label>
+                                                </children>
+                                            </VBox>
+
+                                            <!-- Card 3: Món bán chạy -->
+                                            <VBox alignment="CENTER_LEFT" spacing="8"
+                                                  prefHeight="150.0" HBox.hgrow="ALWAYS"
+                                                  styleClass="dashboard-card"
+                                                  style="-fx-background-color: linear-gradient(to right, #2193b0, #6dd5ed);
+                                                         -fx-padding: 22 24 22 24; -fx-background-radius: 14;">
+                                                <children>
+                                                    <HBox alignment="CENTER_LEFT">
+                                                        <Label text="MÓN BÁN CHẠY" textFill="WHITE"
+                                                               HBox.hgrow="ALWAYS">
+                                                            <font><Font name="System Bold" size="13.0" /></font>
+                                                        </Label>
+                                                        <Label text="🏆" textFill="WHITE"
+                                                               style="-fx-font-size: 28px; -fx-opacity: 0.45;"/>
+                                                    </HBox>
+                                                    <Label fx:id="lblMonHot" text="--" textFill="WHITE">
+                                                        <font><Font name="System Bold" size="28.0" /></font>
+                                                    </Label>
+                                                    <Label fx:id="lblMonHotPhu" text="Đang tải..." textFill="#e1f5fe">
+                                                        <font><Font size="12.0" /></font>
+                                                    </Label>
+                                                </children>
+                                            </VBox>
+
+                                        </HBox>
+                                        <!-- ===== KẾT THÚC 3 CARD ===== -->
+
+                                        <!-- ===== PHẦN DƯỚI: Sơ đồ bàn + Lối tắt ===== -->
+                                        <HBox spacing="25.0" VBox.vgrow="ALWAYS">
+                                            <children>
+                                                <!-- Sơ đồ bàn -->
+                                                <VBox prefWidth="700.0"
+                                                      style="-fx-background-color: white; -fx-background-radius: 10;
+                                                             -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 5, 0, 0, 0);"
+                                                      HBox.hgrow="ALWAYS">
+                                                    <children>
+                                                        <HBox alignment="CENTER_LEFT" spacing="10.0" style="-fx-padding: 15;">
+                                                            <children>
+                                                                <Label text="TRẠNG THÁI BÀN (LIVE)" textFill="#2c3e50">
+                                                                    <font><Font name="System Bold" size="16.0" /></font>
+                                                                </Label>
+                                                                <Pane HBox.hgrow="ALWAYS" />
+                                                                <Label text="⬤ Trống" textFill="#2ecc71" style="-fx-font-size: 12px;"/>
+                                                                <Label text="⬤ Có khách" textFill="#e74c3c" style="-fx-font-size: 12px;"/>
+                                                            </children>
+                                                        </HBox>
+                                                        <Separator />
+                                                        <ScrollPane fitToWidth="true"
+                                                                    style="-fx-background-color: transparent; -fx-padding: 10;"
+                                                                    VBox.vgrow="ALWAYS">
+                                                            <content>
+                                                                <FlowPane fx:id="fpSoDoBan" hgap="20.0" vgap="20.0"/>
+                                                            </content>
+                                                        </ScrollPane>
+                                                    </children>
+                                                </VBox>
+
+                                                <!-- Lối tắt + Hoạt động gần đây -->
+                                                <VBox prefWidth="300.0" spacing="20.0">
+                                                    <children>
+                                                        <VBox spacing="10.0"
+                                                              style="-fx-background-color: white; -fx-background-radius: 10;
+                                                                     -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 5, 0, 0, 0);
+                                                                     -fx-padding: 15;">
+                                                            <children>
+                                                                <Label text="LỐI TẮT NHANH" textFill="#2c3e50">
+                                                                    <font><Font name="System Bold" size="15.0" /></font>
+                                                                </Label>
+                                                                <Separator />
+                                                                <Button fx:id="btnQuickBanHang" onAction="#handleQuickAction"
+                                                                        mnemonicParsing="false" prefHeight="40.0" prefWidth="270.0"
+                                                                        style="-fx-background-color: #ecf0f1; -fx-alignment: CENTER_LEFT;
+                                                                               -fx-text-fill: #34495e; -fx-cursor: hand;"
+                                                                        text="➕  Tạo đơn hàng mới" />
+                                                                <Button fx:id="btnQuickMenu" onAction="#handleQuickAction"
+                                                                        mnemonicParsing="false" prefHeight="40.0" prefWidth="270.0"
+                                                                        style="-fx-background-color: #ecf0f1; -fx-alignment: CENTER_LEFT;
+                                                                               -fx-text-fill: #34495e; -fx-cursor: hand;"
+                                                                        text="🧑‍🍳  Quản lý thực đơn" />
+                                                                <Button fx:id="btnQuickNhanSu" onAction="#handleQuickAction"
+                                                                        mnemonicParsing="false" prefHeight="40.0" prefWidth="270.0"
+                                                                        style="-fx-background-color: #ecf0f1; -fx-alignment: CENTER_LEFT;
+                                                                               -fx-text-fill: #34495e; -fx-cursor: hand;"
+                                                                        text="📷  Chấm công nhân viên" />
+                                                            </children>
+                                                        </VBox>
+
+                                                        <VBox spacing="10.0" VBox.vgrow="ALWAYS"
+                                                              style="-fx-background-color: white; -fx-background-radius: 10;
+                                                                     -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 5, 0, 0, 0);
+                                                                     -fx-padding: 15;">
+                                                            <children>
+                                                                <Label text="HOẠT ĐỘNG GẦN ĐÂY" textFill="#2c3e50">
+                                                                    <font><Font name="System Bold" size="15.0" /></font>
+                                                                </Label>
+                                                                <Separator />
+                                                                <Label text="• NV01 vừa in hóa đơn #1029" textFill="#7f8c8d" wrapText="true" />
+                                                                <Label text="• Món 'Trà Đào' sắp hết hàng" textFill="#e74c3c" wrapText="true" />
+                                                                <Label text="• Bàn 05 yêu cầu thanh toán" textFill="#2980b9" wrapText="true" />
+                                                            </children>
+                                                        </VBox>
+                                                    </children>
+                                                </VBox>
+
+                                            </children>
+                                        </HBox>
+
+                                    </children>
+                                </VBox>
+                            </children>
+                        </AnchorPane>
+
+                    </children>
+                </VBox>
+            </children>
+        </AnchorPane>
+    </center>
+</BorderPane>
